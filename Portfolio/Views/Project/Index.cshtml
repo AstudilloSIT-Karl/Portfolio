@@ -4,12 +4,13 @@
     ViewData["Title"] = "Projects";
 }
 
-<div class="container py-5">
+<div class="container py-5 projects-page">
 
     <!-- Page Heading -->
     <div class="text-center mb-5">
         <h1 class="fw-bold">My Projects</h1>
-        <p class="text-muted">
+
+        <p class="projects-subtitle">
             Explore my projects, activities, and achievements.
         </p>
 
@@ -42,7 +43,7 @@
             {
                 <div class="col-md-6 col-lg-4">
 
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden project-card">
+                    <div class="card h-100 project-card">
 
                         <!-- Project Image -->
                         @if (project.Images != null && project.Images.Any())
@@ -54,11 +55,8 @@
                         }
                         else
                         {
-                            <div class="bg-light d-flex align-items-center justify-content-center"
-                                 style="height: 230px;">
-                                <span class="text-muted">
-                                    No image available
-                                </span>
+                            <div class="project-no-image">
+                                <span>No image available</span>
                             </div>
                         }
 
@@ -69,11 +67,11 @@
                                 @project.ProjectName
                             </h5>
 
-                            <p class="text-primary small fw-semibold mb-2">
+                            <p class="project-course small fw-semibold mb-2">
                                 @(project.Course?.CourseName ?? "No course assigned")
                             </p>
 
-                            <p class="card-text text-muted">
+                            <p class="card-text project-description">
                                 @(project.Description ?? "No description available.")
                             </p>
 
@@ -101,26 +99,25 @@
                             </div>
 
                         </div>
-
                     </div>
-
                 </div>
             }
-
         </div>
     }
     else
     {
-        <div class="text-center py-5">
+        <div class="text-center py-5 projects-empty">
+
             <h4 class="fw-bold">No Projects Yet</h4>
 
-            <p class="text-muted">
+            <p>
                 You haven't added any projects. Start building your portfolio!
             </p>
 
             <a asp-action="Create" class="btn btn-primary">
                 Add Your First Project
             </a>
+
         </div>
     }
 

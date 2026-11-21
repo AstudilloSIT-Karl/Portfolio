@@ -4,62 +4,65 @@
     ViewData["Title"] = "Project Details";
 }
 
-<div class="container py-5">
+<div class="container py-5 project-details-page">
 
     <!-- Page Heading -->
     <div class="text-center mb-5">
         <h1 class="fw-bold">Project Details</h1>
-        <p class="text-muted">
+        <p class="details-subtitle">
             Learn more about this project and view its images.
         </p>
     </div>
 
     <!-- Project Information -->
-    <div class="card border-0 shadow-sm rounded-4 mb-5">
+    <div class="card details-card mb-5">
         <div class="card-body p-4 p-md-5">
 
-            <h2 class="fw-bold text-primary mb-3">
+            <h2 class="fw-bold details-project-title mb-3">
                 @Model.ProjectName
             </h2>
 
-            <hr />
+            <hr class="details-divider" />
 
             <div class="row g-4">
 
                 <div class="col-md-6">
-                    <small class="text-muted fw-bold">PROJECT ID</small>
-                    <p class="fs-5 mb-0">@Model.ProjectId</p>
+                    <small class="details-label">PROJECT ID</small>
+                    <p class="fs-5 mb-0 details-text">
+                        @Model.ProjectId
+                    </p>
                 </div>
 
                 <div class="col-md-6">
-                    <small class="text-muted fw-bold">COURSE</small>
-                    <p class="fs-5 mb-0">
+                    <small class="details-label">COURSE</small>
+                    <p class="fs-5 mb-0 details-text">
                         @(Model.Course?.CourseName ?? "Not assigned")
                     </p>
                 </div>
 
                 <div class="col-12">
-                    <small class="text-muted fw-bold">DESCRIPTION</small>
-                    <p class="mt-2 mb-0">
+                    <small class="details-label">DESCRIPTION</small>
+                    <p class="mt-2 mb-0 details-text">
                         @(Model.Description ?? "No description available.")
                     </p>
                 </div>
 
                 <div class="col-12">
-                    <small class="text-muted fw-bold">PROJECT VIDEO</small>
+                    <small class="details-label">PROJECT VIDEO</small>
+
                     <div class="mt-2">
                         @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
                         {
                             <a href="@Model.VideoUrl"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="btn btn-outline-primary">
+                               class="btn btn-outline-info">
                                 Watch Project Video
                             </a>
                         }
                         else
                         {
-                            <p class="text-muted mb-0">
+                            <p class="details-subtitle mb-0">
                                 No video available.
                             </p>
                         }
@@ -71,10 +74,13 @@
         </div>
     </div>
 
-    <!-- Project Images -->
+    <!-- Project Gallery -->
     <div class="mb-4">
-        <h2 class="fw-bold mb-2">Project Gallery</h2>
-        <p class="text-muted">
+        <h2 class="fw-bold details-heading mb-2">
+            Project Gallery
+        </h2>
+
+        <p class="details-subtitle">
             Images showcasing this project.
         </p>
     </div>
@@ -86,7 +92,8 @@
             @foreach (var image in Model.Images)
             {
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                    <div class="card details-image-card h-100">
 
                         <img src="@image.ImageUrl"
                              class="card-img-top"
@@ -97,12 +104,13 @@
                             <a href="@image.ImageUrl"
                                target="_blank"
                                rel="noopener noreferrer"
-                               class="btn btn-outline-primary btn-sm">
+                               class="btn btn-outline-info btn-sm">
                                 View Full Image
                             </a>
                         </div>
 
                     </div>
+
                 </div>
             }
 
@@ -110,7 +118,7 @@
     }
     else
     {
-        <div class="alert alert-light text-center border">
+        <div class="details-empty text-center">
             No project images available.
         </div>
     }
@@ -120,12 +128,12 @@
 
         <a asp-action="Edit"
            asp-route-id="@Model.ProjectId"
-           class="btn btn-warning">
+           class="btn btn-warning px-4">
             Edit Project
         </a>
 
         <a asp-action="Index"
-           class="btn btn-outline-secondary">
+           class="btn btn-outline-light px-4">
             Back to Projects
         </a>
 

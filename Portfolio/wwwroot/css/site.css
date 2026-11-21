@@ -142,3 +142,469 @@ body {
     .contact-section a:not(.btn):hover {
         text-decoration: underline;
     }
+
+/* Background */
+body {
+    background-image: linear-gradient( rgba(5, 15, 35, 0.55), rgba(5, 15, 35, 0.55) ), url('/images/background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Improve Text Visibility on Dark Background */
+
+/* Main section headings */
+main h2 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* About section */
+#about p {
+    color: #f1f5f9;
+    line-height: 1.8;
+}
+
+/* Hero section */
+.portfolio-hero h1 {
+    color: #ffffff;
+}
+
+.portfolio-hero p {
+    color: #f1f5f9;
+}
+
+/* Contact section */
+.contact-section h2 {
+    color: #ffffff;
+}
+
+.contact-section p {
+    color: #f1f5f9;
+}
+
+/* Project cards */
+.project-card .card-title,
+.project-card .card-text {
+    color: #212529;
+}
+
+/* Fix Hero Section Text Visibility */
+.portfolio-hero {
+    background: rgba(5, 15, 35, 0.85) !important;
+    border-radius: 0 0 30px 30px;
+    backdrop-filter: blur(5px);
+}
+
+    .portfolio-hero h1 {
+        color: #ffffff !important;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .portfolio-hero h3 {
+        color: #38bdf8 !important;
+    }
+
+    .portfolio-hero p {
+        color: #ffffff !important;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+/* Keep section headings readable */
+main h2 {
+    color: #ffffff;
+}
+
+/* Keep descriptions readable */
+#about p {
+    color: #ffffff;
+}
+
+/* Contact Section - Dark Technology Theme */
+.contact-section {
+    background: rgba(5, 15, 35, 0.88) !important;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+    .contact-section h2 {
+        color: #ffffff !important;
+    }
+
+    .contact-section p {
+        color: #f1f5f9 !important;
+    }
+
+    .contact-section a:not(.btn) {
+        color: #38bdf8 !important;
+    }
+
+        .contact-section a:not(.btn):hover {
+            color: #ffffff !important;
+        }
+
+/* Dark Glass Technology Cards */
+
+/* Skill Cards */
+.skill-card {
+    background: rgba(5, 20, 50, 0.85) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+    .skill-card h5 {
+        color: #38bdf8 !important;
+    }
+
+/* Project Cards */
+.project-card {
+    background: rgba(5, 20, 50, 0.90) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+    .project-card .card-body {
+        background: transparent !important;
+    }
+
+    .project-card .card-title {
+        color: #ffffff !important;
+        font-weight: 700;
+    }
+
+    .project-card .card-text {
+        color: #dbeafe !important;
+    }
+
+    /* Glowing Hover Effect */
+    .skill-card:hover,
+    .project-card:hover {
+        border-color: #38bdf8;
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        transform: translateY(-5px);
+    }
+
+    /* Project Buttons */
+    .project-card .btn {
+        color: #38bdf8;
+        border-color: #38bdf8;
+    }
+
+        .project-card .btn:hover {
+            background: #0ea5e9;
+            color: #ffffff;
+        }
+
+/* View All Projects Button */
+main .btn-primary {
+    background: #0284c7;
+    border-color: #0284c7;
+}
+
+/* Projects Page - Technology Theme */
+
+.projects-page h1 {
+    color: #ffffff;
+}
+
+.projects-subtitle {
+    color: #dbeafe;
+}
+
+/* Project Course */
+.project-course {
+    color: #38bdf8;
+}
+
+/* Project Description */
+.project-description {
+    color: #f1f5f9 !important;
+    line-height: 1.7;
+}
+
+/* Project Cards */
+.projects-page .project-card {
+    background: rgba(5, 20, 50, 0.93) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 15px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+}
+
+    /* Project Titles */
+    .projects-page .project-card .card-title {
+        color: #ffffff !important;
+    }
+
+/* No Image Available */
+.project-no-image {
+    height: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 40, 75, 0.95);
+    color: #dbeafe;
+}
+
+/* Project Card Hover */
+.projects-page .project-card:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+/* Empty Projects Message */
+.projects-empty h4 {
+    color: #ffffff;
+}
+
+.projects-empty p {
+    color: #dbeafe;
+}
+
+/* Add New Project Page - Technology Theme */
+
+.project-form-page h1 {
+    color: #ffffff;
+}
+
+.form-subtitle {
+    color: #dbeafe;
+}
+
+/* Form Card */
+.project-form-card {
+    background: rgba(5, 20, 50, 0.93) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+    /* Form Labels */
+    .project-form-card .form-label {
+        color: #ffffff;
+    }
+
+    /* Input Fields */
+    .project-form-card .form-control,
+    .project-form-card .form-select {
+        background-color: rgba(15, 35, 65, 0.95);
+        color: #ffffff;
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+        /* Input Placeholder */
+        .project-form-card .form-control::placeholder {
+            color: #a8bfd8;
+        }
+
+        /* Dropdown Options */
+        .project-form-card .form-select option {
+            background-color: #0b1e3d;
+            color: #ffffff;
+        }
+
+        /* Input Focus */
+        .project-form-card .form-control:focus,
+        .project-form-card .form-select:focus {
+            background-color: #10294b;
+            color: #ffffff;
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+/* Help Text */
+.form-help {
+    display: block;
+    color: #bfdbfe;
+    margin-top: 8px;
+}
+
+/* Divider */
+.form-divider {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* Validation Messages */
+.project-form-card .text-danger {
+    color: #ff8585 !important;
+}
+
+/* Delete Project Page - Technology Theme */
+
+.delete-project-page h1 {
+    color: #ffffff;
+}
+
+.delete-subtitle {
+    color: #dbeafe;
+}
+
+/* Confirmation Card */
+.delete-confirmation-card {
+    background: rgba(5, 20, 50, 0.93) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Warning Message */
+.delete-warning {
+    background: rgba(127, 29, 29, 0.35);
+    border: 1px solid rgba(248, 113, 113, 0.6);
+    border-radius: 12px;
+    padding: 20px;
+    color: #fecaca;
+}
+
+    .delete-warning h5 {
+        color: #fca5a5;
+    }
+
+    .delete-warning p {
+        color: #fee2e2;
+    }
+
+/* Project Information */
+.delete-project-title {
+    color: #ffffff;
+}
+
+.delete-confirmation-card dt {
+    color: #38bdf8;
+}
+
+.delete-confirmation-card dd {
+    color: #f1f5f9;
+}
+
+/* Dividers */
+.delete-divider {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+/* Project Details Page */
+
+.project-details-page h1,
+.details-heading {
+    color: #ffffff;
+}
+
+.details-subtitle {
+    color: #dbeafe;
+}
+
+.details-card,
+.details-image-card {
+    background: rgba(5, 20, 50, 0.93) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 18px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.details-project-title {
+    color: #38bdf8;
+}
+
+.details-label {
+    color: #38bdf8;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.details-text {
+    color: #f1f5f9;
+    line-height: 1.7;
+}
+
+.details-divider {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+.details-image-card img {
+    transition: transform 0.3s ease;
+}
+
+.details-image-card:hover {
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+}
+
+    .details-image-card:hover img {
+        transform: scale(1.03);
+    }
+
+.details-empty {
+    background: rgba(5, 20, 50, 0.9);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 12px;
+    padding: 25px;
+    color: #dbeafe;
+}
+
+/* Edit Project Page */
+
+.project-edit-page h1 {
+    color: #ffffff;
+}
+
+.edit-subtitle {
+    color: #dbeafe;
+}
+
+/* Edit Form Card */
+.edit-project-card {
+    background: rgba(5, 20, 50, 0.93) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Form Labels */
+.edit-label {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+/* Form Inputs */
+.edit-input {
+    background-color: rgba(15, 35, 65, 0.95) !important;
+    border: 1px solid rgba(56, 189, 248, 0.4) !important;
+    color: #ffffff !important;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+    .edit-input:focus {
+        border-color: #38bdf8 !important;
+        box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2) !important;
+    }
+
+    .edit-input::placeholder {
+        color: #94a3b8 !important;
+    }
+
+    .edit-input option {
+        background-color: #0f2341;
+        color: #ffffff;
+    }
+
+/* Divider */
+.edit-divider {
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
