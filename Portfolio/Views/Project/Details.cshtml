@@ -1,20 +1,21 @@
-﻿@model Portfolio.Models.Project
+﻿
+@model Portfolio.Models.Project
 
 @{
-    ViewData["Title"] = "Project Details";
+    ViewData["Title"] = "Activity Details";
 }
 
 <div class="container py-5 project-details-page">
 
     <!-- Page Heading -->
     <div class="text-center mb-5">
-        <h1 class="fw-bold">Project Details</h1>
+        <h1 class="fw-bold">Activity Details</h1>
         <p class="details-subtitle">
-            Learn more about this project and view its images.
+            Learn more about this activity and view its images.
         </p>
     </div>
 
-    <!-- Project Information -->
+    <!-- Activity Information -->
     <div class="card details-card mb-5">
         <div class="card-body p-4 p-md-5">
 
@@ -27,7 +28,7 @@
             <div class="row g-4">
 
                 <div class="col-md-6">
-                    <small class="details-label">PROJECT ID</small>
+                    <small class="details-label">ACTIVITY ID</small>
                     <p class="fs-5 mb-0 details-text">
                         @Model.ProjectId
                     </p>
@@ -48,7 +49,7 @@
                 </div>
 
                 <div class="col-12">
-                    <small class="details-label">PROJECT VIDEO</small>
+                    <small class="details-label">ACTIVITY VIDEO</small>
 
                     <div class="mt-2">
                         @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
@@ -57,7 +58,7 @@
                                target="_blank"
                                rel="noopener noreferrer"
                                class="btn btn-outline-info">
-                                Watch Project Video
+                                Watch Activity Video
                             </a>
                         }
                         else
@@ -74,14 +75,14 @@
         </div>
     </div>
 
-    <!-- Project Gallery -->
+    <!-- Activity Gallery -->
     <div class="mb-4">
         <h2 class="fw-bold details-heading mb-2">
-            Project Gallery
+            Activity Gallery
         </h2>
 
         <p class="details-subtitle">
-            Images showcasing this project.
+            Images showcasing this activity.
         </p>
     </div>
 
@@ -119,7 +120,7 @@
     else
     {
         <div class="details-empty text-center">
-            No project images available.
+            No activity images available.
         </div>
     }
 
@@ -129,12 +130,12 @@
         <a asp-action="Edit"
            asp-route-id="@Model.ProjectId"
            class="btn btn-warning px-4">
-            Edit Project
+            Edit Activity
         </a>
 
         <a asp-action="Index"
            class="btn btn-outline-light px-4">
-            Back to Projects
+            Back to My Activities
         </a>
 
     </div>

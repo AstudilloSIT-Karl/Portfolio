@@ -58,6 +58,15 @@ namespace Portfolio.Controllers
             Project project,
             IFormFile? image)
         {
+            if (project.Category != "Lecture" &&
+                project.Category != "Laboratory")
+            {
+                ModelState.AddModelError(
+                    nameof(project.Category),
+                    "Please select Lecture or Laboratory."
+                );
+            }
+
             if (!ModelState.IsValid)
             {
                 await LoadCourses(project.CourseId);
@@ -82,7 +91,7 @@ namespace Portfolio.Controllers
                     await _projectRepository.AddImageAsync(projectImage);
                 }
 
-                TempData["Success"] = "Project added successfully!";
+                TempData["Success"] = "Activity added successfully!";
 
                 return RedirectToAction(nameof(Index));
             }
@@ -90,7 +99,7 @@ namespace Portfolio.Controllers
             {
                 ModelState.AddModelError(
                     "",
-                    "Unable to save project or upload image: " + ex.Message);
+                    "Unable to save activity or upload image: " + ex.Message);
 
                 await LoadCourses(project.CourseId);
                 return View(project);
@@ -120,6 +129,15 @@ namespace Portfolio.Controllers
             if (id != project.ProjectId)
                 return NotFound();
 
+            if (project.Category != "Lecture" &&
+                project.Category != "Laboratory")
+            {
+                ModelState.AddModelError(
+                    nameof(project.Category),
+                    "Please select Lecture or Laboratory."
+                );
+            }
+
             if (!ModelState.IsValid)
             {
                 await LoadCourses(project.CourseId);
@@ -128,7 +146,7 @@ namespace Portfolio.Controllers
 
             await _projectRepository.UpdateAsync(project);
 
-            TempData["Success"] = "Project updated successfully!";
+            TempData["Success"] = "Activity updated successfully!";
 
             return RedirectToAction(nameof(Index));
         }
@@ -154,7 +172,7 @@ namespace Portfolio.Controllers
         {
             await _projectRepository.DeleteAsync(id);
 
-            TempData["Success"] = "Project deleted successfully!";
+            TempData["Success"] = "Activity deleted successfully!";
 
             return RedirectToAction(nameof(Index));
         }

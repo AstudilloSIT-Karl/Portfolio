@@ -1,17 +1,18 @@
-﻿@model Portfolio.Models.Project
+﻿
+@model Portfolio.Models.Project
 
 @{
-    ViewData["Title"] = "Delete Project";
+    ViewData["Title"] = "Delete Activity";
 }
 
 <div class="container py-5 delete-project-page">
 
     <!-- Page Heading -->
     <div class="text-center mb-5">
-        <h1 class="fw-bold">Delete Project</h1>
+        <h1 class="fw-bold">Delete Activity</h1>
 
         <p class="delete-subtitle">
-            Review the project information before deleting.
+            Review the activity information before deleting.
         </p>
     </div>
 
@@ -31,13 +32,13 @@
                         </h5>
 
                         <p class="mb-0">
-                            You are about to permanently delete this project.
+                            You are about to permanently delete this activity.
                             This action cannot be undone.
                         </p>
 
                     </div>
 
-                    <!-- Project Information -->
+                    <!-- Activity Information -->
                     <h3 class="fw-bold delete-project-title mb-3">
                         @Model.ProjectName
                     </h3>
@@ -47,7 +48,7 @@
                     <dl class="row g-3">
 
                         <dt class="col-sm-3">
-                            Project ID
+                            Activity ID
                         </dt>
 
                         <dd class="col-sm-9">
@@ -83,7 +84,7 @@
 
                             <button type="submit"
                                     class="btn btn-danger px-4">
-                                Confirm Delete
+                                Confirm Delete Activity
                             </button>
 
                             <a asp-action="Index"

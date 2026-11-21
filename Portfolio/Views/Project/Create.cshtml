@@ -1,21 +1,22 @@
-﻿@model Portfolio.Models.Project
+﻿
+@model Portfolio.Models.Project
 
 @{
-    ViewData["Title"] = "Add Project";
+    ViewData["Title"] = "Add New Activity";
 }
 
 <div class="container py-5 project-form-page">
 
     <!-- Page Heading -->
     <div class="text-center mb-5">
-        <h1 class="fw-bold">Add New Project</h1>
+        <h1 class="fw-bold">Add New Activity</h1>
 
         <p class="form-subtitle">
-            Share a new project with your portfolio.
+            Share a new activity with your portfolio.
         </p>
     </div>
 
-    <!-- Create Project Form -->
+    <!-- Create Activity Form -->
     <div class="row justify-content-center">
         <div class="col-lg-8">
 
@@ -30,26 +31,45 @@
                              class="text-danger mb-3">
                         </div>
 
-                        <!-- Project Name -->
+                        <!-- Activity Name -->
                         <div class="mb-4">
                             <label asp-for="ProjectName"
                                    class="form-label fw-semibold">
-                                Project Name
+                                Activity Name
                             </label>
 
                             <input asp-for="ProjectName"
                                    class="form-control"
-                                   placeholder="Enter your project name" />
+                                   placeholder="Enter your activity name" />
 
                             <span asp-validation-for="ProjectName"
                                   class="text-danger">
                             </span>
                         </div>
 
-                        <!-- Project Image -->
+                        <!-- Activity Category -->
+                        <div class="mb-4">
+                            <label asp-for="Category"
+                                   class="form-label fw-semibold">
+                                Activity Category
+                            </label>
+
+                            <select asp-for="Category"
+                                    class="form-select">
+                                <option value="">-- Select Category --</option>
+                                <option value="Lecture">Lecture</option>
+                                <option value="Laboratory">Laboratory</option>
+                            </select>
+
+                            <span asp-validation-for="Category"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Activity Image -->
                         <div class="mb-4">
                             <label class="form-label fw-semibold">
-                                Project Image
+                                Activity Image
                             </label>
 
                             <input type="file"
@@ -84,13 +104,13 @@
                         <div class="mb-4">
                             <label asp-for="Description"
                                    class="form-label fw-semibold">
-                                Project Description
+                                Activity Description
                             </label>
 
                             <textarea asp-for="Description"
                                       class="form-control"
                                       rows="5"
-                                      placeholder="Describe your project..."></textarea>
+                                      placeholder="Describe your activity..."></textarea>
                         </div>
 
                         <!-- Video URL -->
@@ -102,7 +122,7 @@
 
                             <input asp-for="VideoUrl"
                                    class="form-control"
-                                   placeholder="Enter your project video link" />
+                                   placeholder="Enter your activity video link" />
                         </div>
 
                         <hr class="form-divider my-4" />
@@ -112,7 +132,7 @@
 
                             <button type="submit"
                                     class="btn btn-primary px-4">
-                                Save Project
+                                Save Activity
                             </button>
 
                             <a asp-action="Index"
