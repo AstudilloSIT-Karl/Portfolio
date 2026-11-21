@@ -1,0 +1,77 @@
+﻿@model Portfolio.Models.Project
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="container mt-4">
+    <h2>Project Details</h2>
+
+    <div class="card mt-3">
+        <div class="card-body">
+
+            <h4>@Model.ProjectName</h4>
+
+            <hr />
+
+            <dl class="row">
+                <dt class="col-sm-3">Project ID</dt>
+                <dd class="col-sm-9">@Model.ProjectId</dd>
+
+                <dt class="col-sm-3">Course</dt>
+                <dd class="col-sm-9">
+                    @(Model.Course?.CourseName ?? "Not assigned")
+                </dd>
+
+                <dt class="col-sm-3">Description</dt>
+                <dd class="col-sm-9">
+                    @(Model.Description ?? "No description")
+                </dd>
+
+                <dt class="col-sm-3">Video URL</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+                    {
+                        <a href="@Model.VideoUrl" target="_blank">
+                            Watch Project Video
+                        </a>
+                    }
+                    else
+                    {
+                        <span>No video available</span>
+                    }
+                </dd>
+            </dl>
+
+            <hr />
+
+            <h5>Project Images</h5>
+
+            @if (Model.Images != null && Model.Images.Any())
+            {
+                <div class="row">
+                    @foreach (var image in Model.Images)
+                    {
+                        <div class="col-md-4 mb-3">
+                            <img src="@image.ImageUrl"
+                                 class="img-fluid rounded"
+                                 alt="Project Image" />
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <p>No project images available.</p>
+            }
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.ProjectId"
+               class="btn btn-warning">Edit</a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">Back to Projects</a>
+
+        </div>
+    </div>
+</div>

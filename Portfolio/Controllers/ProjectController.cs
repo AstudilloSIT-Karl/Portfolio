@@ -1,0 +1,142 @@
+﻿
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Portfolio.Models;
+using Portfolio.Repositories;
+
+namespace Portfolio.Controllers
+{
+    public class ProjectController : Controller
+    {
+        private readonly IProjectRepository _projectRepository;
+        private readonly ICourseRepository _courseRepository;
+
+        public ProjectController(
+            IProjectRepository projectRepository,
+            ICourseRepository courseRepository)
+        {
+            _projectRepository = projectRepository;
+            _courseRepository = courseRepository;
+        }
+
+        // GET: Project
+        public async Task<IActionResult> Index()
+        {
+            var projects = await _projectRepository.GetAllAsync();
+            return View(projects);
+        }
+
+        // GET: Project/Details/5
+        public async Task<IActionResult> Details(long? id)
+        {
+            if (id == null)
+                return NotFound();
+
+            var project = await _projectRepository.GetByIdAsync(id.Value);
+
+            if (project == null)
+                return NotFound();
+
+            return View(project);
+        }
+
+        // GET: Project/Create
+        public async Task<IActionResult> Create()
+        {
+            await LoadCourses();
+            return View();
+        }
+
+        // POST: Project/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(Project project)
+        {
+            if (!ModelState.IsValid)
+            {
+                await LoadCourses(project.CourseId);
+                return View(project);
+            }
+
+            await _projectRepository.AddAsync(project);
+
+            TempData["Success"] = "Project added successfully!";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // GET: Project/Edit/5
+        public async Task<IActionResult> Edit(long? id)
+        {
+            if (id == null)
+                return NotFound();
+
+            var project = await _projectRepository.GetByIdAsync(id.Value);
+
+            if (project == null)
+                return NotFound();
+
+            await LoadCourses(project.CourseId);
+            return View(project);
+        }
+
+        // POST: Project/Edit/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(long id, Project project)
+        {
+            if (id != project.ProjectId)
+                return NotFound();
+
+            if (!ModelState.IsValid)
+            {
+                await LoadCourses(project.CourseId);
+                return View(project);
+            }
+
+            await _projectRepository.UpdateAsync(project);
+
+            TempData["Success"] = "Project updated successfully!";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        // GET: Project/Delete/5
+        public async Task<IActionResult> Delete(long? id)
+        {
+            if (id == null)
+                return NotFound();
+
+            var project = await _projectRepository.GetByIdAsync(id.Value);
+
+            if (project == null)
+                return NotFound();
+
+            return View(project);
+        }
+
+        // POST: Project/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(long id)
+        {
+            await _projectRepository.DeleteAsync(id);
+
+            TempData["Success"] = "Project deleted successfully!";
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        private async Task LoadCourses(long? selectedCourseId = null)
+        {
+            var courses = await _courseRepository.GetAllAsync();
+
+            ViewBag.Courses = new SelectList(
+                courses,
+                "CourseId",
+                "CourseName",
+                selectedCourseId
+            );
+        }
+    }
+}
