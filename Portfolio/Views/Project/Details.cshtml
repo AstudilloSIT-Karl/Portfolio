@@ -4,74 +4,131 @@
     ViewData["Title"] = "Project Details";
 }
 
-<div class="container mt-4">
-    <h2>Project Details</h2>
+<div class="container py-5">
 
-    <div class="card mt-3">
-        <div class="card-body">
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Project Details</h1>
+        <p class="text-muted">
+            Learn more about this project and view its images.
+        </p>
+    </div>
 
-            <h4>@Model.ProjectName</h4>
+    <!-- Project Information -->
+    <div class="card border-0 shadow-sm rounded-4 mb-5">
+        <div class="card-body p-4 p-md-5">
 
-            <hr />
-
-            <dl class="row">
-                <dt class="col-sm-3">Project ID</dt>
-                <dd class="col-sm-9">@Model.ProjectId</dd>
-
-                <dt class="col-sm-3">Course</dt>
-                <dd class="col-sm-9">
-                    @(Model.Course?.CourseName ?? "Not assigned")
-                </dd>
-
-                <dt class="col-sm-3">Description</dt>
-                <dd class="col-sm-9">
-                    @(Model.Description ?? "No description")
-                </dd>
-
-                <dt class="col-sm-3">Video URL</dt>
-                <dd class="col-sm-9">
-                    @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
-                    {
-                        <a href="@Model.VideoUrl" target="_blank">
-                            Watch Project Video
-                        </a>
-                    }
-                    else
-                    {
-                        <span>No video available</span>
-                    }
-                </dd>
-            </dl>
+            <h2 class="fw-bold text-primary mb-3">
+                @Model.ProjectName
+            </h2>
 
             <hr />
 
-            <h5>Project Images</h5>
+            <div class="row g-4">
 
-            @if (Model.Images != null && Model.Images.Any())
-            {
-                <div class="row">
-                    @foreach (var image in Model.Images)
-                    {
-                        <div class="col-md-4 mb-3">
-                            <img src="@image.ImageUrl"
-                                 class="img-fluid rounded"
-                                 alt="Project Image" />
-                        </div>
-                    }
+                <div class="col-md-6">
+                    <small class="text-muted fw-bold">PROJECT ID</small>
+                    <p class="fs-5 mb-0">@Model.ProjectId</p>
                 </div>
-            }
-            else
-            {
-                <p>No project images available.</p>
-            }
 
-            <a asp-action="Edit"
-               asp-route-id="@Model.ProjectId"
-               class="btn btn-warning">Edit</a>
+                <div class="col-md-6">
+                    <small class="text-muted fw-bold">COURSE</small>
+                    <p class="fs-5 mb-0">
+                        @(Model.Course?.CourseName ?? "Not assigned")
+                    </p>
+                </div>
 
-            <a asp-action="Index"
-               class="btn btn-secondary">Back to Projects</a>
+                <div class="col-12">
+                    <small class="text-muted fw-bold">DESCRIPTION</small>
+                    <p class="mt-2 mb-0">
+                        @(Model.Description ?? "No description available.")
+                    </p>
+                </div>
+
+                <div class="col-12">
+                    <small class="text-muted fw-bold">PROJECT VIDEO</small>
+                    <div class="mt-2">
+                        @if (!string.IsNullOrWhiteSpace(Model.VideoUrl))
+                        {
+                            <a href="@Model.VideoUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary">
+                                Watch Project Video
+                            </a>
+                        }
+                        else
+                        {
+                            <p class="text-muted mb-0">
+                                No video available.
+                            </p>
+                        }
+                    </div>
+                </div>
+
+            </div>
 
         </div>
     </div>
+
+    <!-- Project Images -->
+    <div class="mb-4">
+        <h2 class="fw-bold mb-2">Project Gallery</h2>
+        <p class="text-muted">
+            Images showcasing this project.
+        </p>
+    </div>
+
+    @if (Model.Images != null && Model.Images.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var image in Model.Images)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+
+                        <img src="@image.ImageUrl"
+                             class="card-img-top"
+                             alt="@Model.ProjectName"
+                             style="height: 250px; object-fit: cover;" />
+
+                        <div class="card-body text-center">
+                            <a href="@image.ImageUrl"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-outline-primary btn-sm">
+                                View Full Image
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light text-center border">
+            No project images available.
+        </div>
+    }
+
+    <!-- Action Buttons -->
+    <div class="d-flex flex-wrap gap-2 mt-5">
+
+        <a asp-action="Edit"
+           asp-route-id="@Model.ProjectId"
+           class="btn btn-warning">
+            Edit Project
+        </a>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Back to Projects
+        </a>
+
+    </div>
+
 </div>

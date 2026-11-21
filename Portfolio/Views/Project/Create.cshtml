@@ -4,59 +4,130 @@
     ViewData["Title"] = "Add Project";
 }
 
-<div class="container mt-4">
-    <h2>Add New Project</h2>
+<div class="container py-5">
 
-    <form asp-action="Create" method="post">
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Add New Project</h1>
+        <p class="text-muted">
+            Share a new project with your portfolio.
+        </p>
+    </div>
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+    <!-- Create Project Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-        <div class="mb-3">
-            <label asp-for="ProjectName" class="form-label">
-                Project Name
-            </label>
-            <input asp-for="ProjectName" class="form-control" />
-            <span asp-validation-for="ProjectName"
-                  class="text-danger"></span>
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+
+                    <form asp-action="Create"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Project Name -->
+                        <div class="mb-4">
+                            <label asp-for="ProjectName"
+                                   class="form-label fw-semibold">
+                                Project Name
+                            </label>
+
+                            <input asp-for="ProjectName"
+                                   class="form-control"
+                                   placeholder="Enter your project name" />
+
+                            <span asp-validation-for="ProjectName"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Project Image -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Project Image
+                            </label>
+
+                            <input type="file"
+                                   name="image"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp" />
+
+                            <small class="text-muted">
+                                Allowed formats: JPG, PNG, WebP.
+                            </small>
+                        </div>
+
+                        <!-- Course -->
+                        <div class="mb-4">
+                            <label asp-for="CourseId"
+                                   class="form-label fw-semibold">
+                                Course
+                            </label>
+
+                            <select asp-for="CourseId"
+                                    asp-items="ViewBag.Courses"
+                                    class="form-select">
+                                <option value="">-- Select Course --</option>
+                            </select>
+
+                            <span asp-validation-for="CourseId"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label asp-for="Description"
+                                   class="form-label fw-semibold">
+                                Project Description
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Describe your project...">
+                            </textarea>
+                        </div>
+
+                        <!-- Video URL -->
+                        <div class="mb-4">
+                            <label asp-for="VideoUrl"
+                                   class="form-label fw-semibold">
+                                Video URL
+                            </label>
+
+                            <input asp-for="VideoUrl"
+                                   class="form-control"
+                                   placeholder="Enter your project video link" />
+                        </div>
+
+                        <hr class="my-4" />
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+                                Save Project
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-secondary px-4">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
         </div>
+    </div>
 
-        <div class="mb-3">
-            <label asp-for="CourseId" class="form-label">
-                Course
-            </label>
-            <select asp-for="CourseId"
-                    asp-items="ViewBag.Courses"
-                    class="form-select">
-                <option value="">-- Select Course --</option>
-            </select>
-            <span asp-validation-for="CourseId"
-                  class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">
-                Description
-            </label>
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="VideoUrl" class="form-label">
-                Video URL
-            </label>
-            <input asp-for="VideoUrl" class="form-control" />
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Save Project
-        </button>
-
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
-
-    </form>
 </div>

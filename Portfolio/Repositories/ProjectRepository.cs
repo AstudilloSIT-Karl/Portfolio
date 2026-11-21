@@ -14,16 +14,16 @@ namespace Portfolio.Repositories
             _context = context;
         }
 
+        // Get all projects with their courses and images
         public async Task<List<Project>> GetAllAsync()
         {
             return await _context.Projects
-                .AsNoTracking()
                 .Include(p => p.Course)
                 .Include(p => p.Images)
-                .OrderBy(p => p.ProjectName)
                 .ToListAsync();
         }
 
+        // Get one project by ID
         public async Task<Project?> GetByIdAsync(long id)
         {
             return await _context.Projects
@@ -32,37 +32,41 @@ namespace Portfolio.Repositories
                 .FirstOrDefaultAsync(p => p.ProjectId == id);
         }
 
+        // Add a new project
         public async Task AddAsync(Project project)
         {
-            await _context.Projects.AddAsync(project);
+            _context.Projects.Add(project);
+
             await _context.SaveChangesAsync();
         }
 
+        // Update an existing project
         public async Task UpdateAsync(Project project)
         {
-            var existing = await _context.Projects
-                .FirstOrDefaultAsync(p => p.ProjectId == project.ProjectId);
-
-            if (existing == null)
-                return;
-
-            existing.CourseId = project.CourseId;
-            existing.ProjectName = project.ProjectName;
-            existing.Description = project.Description;
-            existing.VideoUrl = project.VideoUrl;
+            _context.Projects.Update(project);
 
             await _context.SaveChangesAsync();
         }
 
+        // Delete a project
         public async Task DeleteAsync(long id)
         {
             var project = await _context.Projects
                 .FirstOrDefaultAsync(p => p.ProjectId == id);
 
-            if (project == null)
-                return;
+            if (project != null)
+            {
+                _context.Projects.Remove(project);
 
-            _context.Projects.Remove(project);
+                await _context.SaveChangesAsync();
+            }
+        }
+
+        // Save an uploaded image record
+        public async Task AddImageAsync(ProjectImage image)
+        {
+            _context.ProjectImages.Add(image);
+
             await _context.SaveChangesAsync();
         }
     }

@@ -1,31 +1,144 @@
+
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
 }
+
+/* Portfolio Project Cards */
+.project-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .project-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .project-card img {
+        transition: transform 0.3s ease;
+    }
+
+    .project-card:hover img {
+        transform: scale(1.05);
+    }
+
+/* Portfolio Hero Section */
+.portfolio-hero {
+    background: linear-gradient(135deg, #e8f0ff, #f8f9fa);
+    padding: 100px 20px !important;
+    border-radius: 0 0 30px 30px;
+}
+
+    .portfolio-hero h1 {
+        color: #212529;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .portfolio-hero h3 {
+        font-weight: 600;
+    }
+
+    .portfolio-hero p {
+        color: #555;
+        line-height: 1.8;
+    }
+
+    .portfolio-hero .btn {
+        border-radius: 30px;
+        padding: 12px 30px;
+        font-weight: 600;
+    }
+
+/* Skills Section */
+.skill-card {
+    border: none;
+    border-radius: 12px;
+    background: white;
+    padding: 25px !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .skill-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .skill-card h5 {
+        color: #0d6efd;
+        font-weight: 600;
+        margin: 0;
+    }
+
+/* Contact Section */
+.contact-section {
+    background: linear-gradient(135deg, #e8f0ff, #f8f9fa);
+    border-radius: 20px;
+    padding: 60px 25px !important;
+}
+
+    .contact-section h2 {
+        color: #212529;
+        font-weight: 700;
+    }
+
+    .contact-section p {
+        color: #555;
+        line-height: 1.8;
+    }
+
+.contact-button {
+    border-radius: 30px;
+    padding: 12px 35px;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+}
+
+    .contact-button:hover {
+        transform: translateY(-4px);
+    }
+
+.contact-section a:not(.btn) {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+    .contact-section a:not(.btn):hover {
+        text-decoration: underline;
+    }

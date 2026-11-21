@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Portfolio.Models;
 using Portfolio.Repositories;
+using Portfolio.Services;
 
 namespace Portfolio.Controllers
 {
@@ -10,13 +11,16 @@ namespace Portfolio.Controllers
     {
         private readonly IProjectRepository _projectRepository;
         private readonly ICourseRepository _courseRepository;
+        private readonly SupabaseStorageService _storageService;
 
         public ProjectController(
             IProjectRepository projectRepository,
-            ICourseRepository courseRepository)
+            ICourseRepository courseRepository,
+            SupabaseStorageService storageService)
         {
             _projectRepository = projectRepository;
             _courseRepository = courseRepository;
+            _storageService = storageService;
         }
 
         // GET: Project
@@ -50,7 +54,9 @@ namespace Portfolio.Controllers
         // POST: Project/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(Project project)
+        public async Task<IActionResult> Create(
+            Project project,
+            IFormFile? image)
         {
             if (!ModelState.IsValid)
             {
@@ -58,11 +64,37 @@ namespace Portfolio.Controllers
                 return View(project);
             }
 
-            await _projectRepository.AddAsync(project);
+            try
+            {
+                await _projectRepository.AddAsync(project);
 
-            TempData["Success"] = "Project added successfully!";
+                if (image != null && image.Length > 0)
+                {
+                    var imageUrl =
+                        await _storageService.UploadImageAsync(image);
 
-            return RedirectToAction(nameof(Index));
+                    var projectImage = new ProjectImage
+                    {
+                        ProjectId = project.ProjectId,
+                        ImageUrl = imageUrl
+                    };
+
+                    await _projectRepository.AddImageAsync(projectImage);
+                }
+
+                TempData["Success"] = "Project added successfully!";
+
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(
+                    "",
+                    "Unable to save project or upload image: " + ex.Message);
+
+                await LoadCourses(project.CourseId);
+                return View(project);
+            }
         }
 
         // GET: Project/Edit/5

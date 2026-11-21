@@ -4,69 +4,124 @@
     ViewData["Title"] = "Projects";
 }
 
-<div class="container mt-4">
+<div class="container py-5">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Project Management</h2>
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">My Projects</h1>
+        <p class="text-muted">
+            Explore my projects, activities, and achievements.
+        </p>
 
-        <a asp-action="Create" class="btn btn-primary">
-            + Add Project
+        <a asp-action="Create" class="btn btn-primary mt-3">
+            + Add New Project
         </a>
     </div>
 
+    <!-- Success Message -->
     @if (TempData["Success"] != null)
     {
-        <div class="alert alert-success">
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
             @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close">
+            </button>
         </div>
     }
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Project ID</th>
-                <th>Project Name</th>
-                <th>Course</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <!-- Projects -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
 
-        <tbody>
-            @if (Model != null && Model.Any())
+            @foreach (var project in Model)
             {
-                @foreach (var project in Model)
-                {
-                    <tr>
-                        <td>@project.ProjectId</td>
-                        <td>@project.ProjectName</td>
-                        <td>@project.Course?.CourseName</td>
-                        <td>@project.Description</td>
-                        <td>
-                            <a asp-action="Details"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-info btn-sm">Details</a>
+                <div class="col-md-6 col-lg-4">
 
-                            <a asp-action="Edit"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-warning btn-sm">Edit</a>
+                    <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden project-card">
 
-                            <a asp-action="Delete"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-danger btn-sm">Delete</a>
-                        </td>
-                    </tr>
-                }
+                        <!-- Project Image -->
+                        @if (project.Images != null && project.Images.Any())
+                        {
+                            <img src="@project.Images.First().ImageUrl"
+                                 class="card-img-top"
+                                 alt="@project.ProjectName"
+                                 style="height: 230px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex align-items-center justify-content-center"
+                                 style="height: 230px;">
+                                <span class="text-muted">
+                                    No image available
+                                </span>
+                            </div>
+                        }
+
+                        <!-- Project Information -->
+                        <div class="card-body d-flex flex-column p-4">
+
+                            <h5 class="card-title fw-bold">
+                                @project.ProjectName
+                            </h5>
+
+                            <p class="text-primary small fw-semibold mb-2">
+                                @(project.Course?.CourseName ?? "No course assigned")
+                            </p>
+
+                            <p class="card-text text-muted">
+                                @(project.Description ?? "No description available.")
+                            </p>
+
+                            <!-- Action Buttons -->
+                            <div class="mt-auto d-flex gap-2 flex-wrap pt-3">
+
+                                <a asp-action="Details"
+                                   asp-route-id="@project.ProjectId"
+                                   class="btn btn-outline-primary btn-sm">
+                                    Details
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@project.ProjectId"
+                                   class="btn btn-outline-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@project.ProjectId"
+                                   class="btn btn-outline-danger btn-sm">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
             }
-            else
-            {
-                <tr>
-                    <td colspan="5" class="text-center">
-                        No projects found.
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <h4 class="fw-bold">No Projects Yet</h4>
+
+            <p class="text-muted">
+                You haven't added any projects. Start building your portfolio!
+            </p>
+
+            <a asp-action="Create" class="btn btn-primary">
+                Add Your First Project
+            </a>
+        </div>
+    }
 
 </div>

@@ -1,8 +1,167 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<Portfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "My Portfolio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero Section -->
+<section class="portfolio-hero text-center py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold">
+            Hello, I'm Karl George Astudillo
+        </h1>
+
+        <h3 class="text-primary mb-3">
+            University of Baguio IT Student
+        </h3>
+
+        <p class="lead mx-auto" style="max-width: 700px;">
+            Welcome to my Activity Portfolio! I am passionate about learning
+            technology, programming, and building useful applications.
+            Explore my projects and learn more about my work.
+        </p>
+
+        <a asp-controller="Project"
+           asp-action="Index"
+           class="btn btn-primary btn-lg mt-3">
+            View My Projects
+        </a>
+    </div>
+</section>
+
+<hr />
+
+<!-- About Section -->
+<section id="about" class="container py-5">
+    <h2 class="text-center mb-4">About Me</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <p>
+                I am an Information Technology student currently learning
+                database and web development. I enjoy learning new
+                technologies and applying my knowledge through
+                practical projects.
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr />
+
+<!-- Skills Section -->
+<section class="container py-5">
+    <h2 class="text-center mb-4">My Skills</h2>
+
+    <div class="row text-center g-3">
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>HTML</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>CSS</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>C#</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>ASP.NET Core</h5>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<hr />
+
+<!-- Featured Projects Section -->
+<section class="container py-5">
+    <h2 class="text-center mb-4">My Projects</h2>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var project in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm project-card">
+
+                        @if (project.Images != null && project.Images.Any())
+                        {
+                            <img src="@project.Images.First().ImageUrl"
+                                 class="card-img-top"
+                                 alt="@project.ProjectName"
+                                 style="height: 220px; object-fit: cover;" />
+                        }
+
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                @project.ProjectName
+                            </h5>
+
+                            <p class="card-text">
+                                @project.Description
+                            </p>
+
+                            <a asp-controller="Project"
+                               asp-action="Details"
+                               asp-route-id="@project.ProjectId"
+                               class="btn btn-outline-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <p>No projects have been added yet.</p>
+            </div>
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-controller="Project"
+           asp-action="Index"
+           class="btn btn-primary">
+            View All Projects
+        </a>
+    </div>
+</section>
+
+<hr />
+
+<!-- Contact Section -->
+<section id="contact" class="container py-5">
+    <div class="contact-section text-center p-5">
+        <h2 class="mb-3">Let's Connect!</h2>
+
+        <p class="mx-auto mb-4" style="max-width: 600px;">
+            Interested in working with me or learning more about my projects?
+            Feel free to send me an email. I would be happy to connect with you!
+        </p>
+
+        <a href="mailto:KarlGeorgeAstudillo@gmail.com"
+           class="btn btn-primary btn-lg contact-button">
+            Contact Me
+        </a>
+
+        <p class="mt-4 mb-0">
+            <a href="mailto:KarlGeorgeAstudillo@gmail.com">
+                KarlGeorgeAstudillo@gmail.com
+            </a>
+        </p>
+    </div>
+</section>
