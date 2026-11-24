@@ -70,6 +70,11 @@ namespace Portfolio.Data
                     .HasMaxLength(30)
                     .IsRequired();
 
+                entity.Property(p => p.Period)
+                    .HasColumnName("period")
+                    .HasMaxLength(20)
+                    .IsRequired();
+
                 entity.Property(p => p.Description)
                     .HasColumnName("description");
 

@@ -608,3 +608,45 @@ main .btn-primary {
     border-color: rgba(56, 189, 248, 0.4);
 }
 
+/* Improve My Activities Section Visibility */
+
+.projects-page h2,
+.projects-page h3 {
+    color: #ffffff !important;
+    font-weight: 700;
+    text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+/* Academic Period Headings */
+.projects-page h3 {
+    color: #38bdf8 !important;
+    margin-top: 25px;
+}
+
+/* Empty Activity Sections */
+.projects-page .projects-empty {
+    background: rgba(5, 20, 50, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 15px;
+    padding: 25px !important;
+    backdrop-filter: blur(8px);
+}
+
+    /* Empty Section Titles */
+    .projects-page .projects-empty h4,
+    .projects-page .projects-empty h5 {
+        color: #ffffff !important;
+        font-weight: 700;
+    }
+
+    /* Empty Section Descriptions */
+    .projects-page .projects-empty p {
+        color: #dbeafe !important;
+    }
+
+/* Improve Section Divider */
+.projects-page hr {
+    border-color: rgba(56, 189, 248, 0.7);
+    opacity: 1;
+}
+

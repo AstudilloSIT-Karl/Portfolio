@@ -17,6 +17,9 @@ namespace Portfolio.Models
         [Required(ErrorMessage = "Please select an activity category.")]
         public string Category { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Please select an academic period.")]
+        public string Period { get; set; } = "Prelims";
+
         public string? Description { get; set; }
 
         [Url(ErrorMessage = "Please enter a valid video URL.")]

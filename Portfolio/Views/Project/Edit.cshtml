@@ -1,5 +1,4 @@
-﻿
-@model Portfolio.Models.Project
+﻿@model Portfolio.Models.Project
 
 @{
     ViewData["Title"] = "Edit Activity";
@@ -67,6 +66,30 @@
                             </select>
 
                             <span asp-validation-for="Category"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Academic Period -->
+                        <div class="mb-4">
+
+                            <label asp-for="Period"
+                                   class="form-label edit-label">
+                                Academic Period
+                            </label>
+
+                            <select asp-for="Period"
+                                    class="form-select edit-input">
+
+                                <option value="">-- Select Academic Period --</option>
+                                <option value="Prelims">Prelims</option>
+                                <option value="Midterms">Midterms</option>
+                                <option value="Finals">Finals</option>
+
+                            </select>
+
+                            <span asp-validation-for="Period"
                                   class="text-danger">
                             </span>
 

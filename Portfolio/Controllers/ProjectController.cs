@@ -58,14 +58,7 @@ namespace Portfolio.Controllers
             Project project,
             IFormFile? image)
         {
-            if (project.Category != "Lecture" &&
-                project.Category != "Laboratory")
-            {
-                ModelState.AddModelError(
-                    nameof(project.Category),
-                    "Please select Lecture or Laboratory."
-                );
-            }
+            ValidateActivityFields(project);
 
             if (!ModelState.IsValid)
             {
@@ -129,14 +122,7 @@ namespace Portfolio.Controllers
             if (id != project.ProjectId)
                 return NotFound();
 
-            if (project.Category != "Lecture" &&
-                project.Category != "Laboratory")
-            {
-                ModelState.AddModelError(
-                    nameof(project.Category),
-                    "Please select Lecture or Laboratory."
-                );
-            }
+            ValidateActivityFields(project);
 
             if (!ModelState.IsValid)
             {
@@ -175,6 +161,29 @@ namespace Portfolio.Controllers
             TempData["Success"] = "Activity deleted successfully!";
 
             return RedirectToAction(nameof(Index));
+        }
+
+        // Validate Category and Academic Period
+        private void ValidateActivityFields(Project project)
+        {
+            if (project.Category != "Lecture" &&
+                project.Category != "Laboratory")
+            {
+                ModelState.AddModelError(
+                    nameof(project.Category),
+                    "Please select Lecture or Laboratory."
+                );
+            }
+
+            if (project.Period != "Prelims" &&
+                project.Period != "Midterms" &&
+                project.Period != "Finals")
+            {
+                ModelState.AddModelError(
+                    nameof(project.Period),
+                    "Please select Prelims, Midterms, or Finals."
+                );
+            }
         }
 
         private async Task LoadCourses(long? selectedCourseId = null)
