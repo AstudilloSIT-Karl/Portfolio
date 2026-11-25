@@ -4,6 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - Karl George Astudillo</title>
 
     <link rel="stylesheet"
@@ -71,6 +72,34 @@
                             </a>
                         </li>
 
+                        @if (User.Identity != null &&
+                             User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <button type="submit"
+                                            class="nav-link btn btn-link">
+                                        Logout
+                                    </button>
+
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Account"
+                                   asp-action="Login">
+                                    Editor Login
+                                </a>
+                            </li>
+                        }
+
                     </ul>
                 </div>
             </div>
@@ -85,6 +114,7 @@
     <!-- Footer -->
     <footer class="bg-dark text-white text-center py-4 mt-5">
         <div class="container">
+
             <p class="mb-1">
                 &copy; @DateTime.Now.Year Karl George Astudillo
             </p>
@@ -92,6 +122,7 @@
             <small class="text-secondary">
                 Personal Portfolio
             </small>
+
         </div>
     </footer>
 

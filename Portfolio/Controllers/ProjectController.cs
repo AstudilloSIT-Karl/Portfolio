@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Portfolio.Models;
@@ -24,6 +25,7 @@ namespace Portfolio.Controllers
         }
 
         // GET: Project
+        // PUBLIC: Visitors can view activities.
         public async Task<IActionResult> Index()
         {
             var projects = await _projectRepository.GetAllAsync();
@@ -31,6 +33,7 @@ namespace Portfolio.Controllers
         }
 
         // GET: Project/Details/5
+        // PUBLIC: Visitors can view activity details.
         public async Task<IActionResult> Details(long? id)
         {
             if (id == null)
@@ -45,6 +48,7 @@ namespace Portfolio.Controllers
         }
 
         // GET: Project/Create
+        [Authorize]
         public async Task<IActionResult> Create()
         {
             await LoadCourses();
@@ -52,6 +56,7 @@ namespace Portfolio.Controllers
         }
 
         // POST: Project/Create
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
@@ -100,6 +105,7 @@ namespace Portfolio.Controllers
         }
 
         // GET: Project/Edit/5
+        [Authorize]
         public async Task<IActionResult> Edit(long? id)
         {
             if (id == null)
@@ -115,6 +121,7 @@ namespace Portfolio.Controllers
         }
 
         // POST: Project/Edit/5
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(long id, Project project)
@@ -138,6 +145,7 @@ namespace Portfolio.Controllers
         }
 
         // GET: Project/Delete/5
+        [Authorize]
         public async Task<IActionResult> Delete(long? id)
         {
             if (id == null)
@@ -152,6 +160,7 @@ namespace Portfolio.Controllers
         }
 
         // POST: Project/Delete/5
+        [Authorize]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(long id)

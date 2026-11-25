@@ -650,3 +650,33 @@ main .btn-primary {
     opacity: 1;
 }
 
+/* Navbar Text Visibility */
+
+.navbar {
+    background-color: #212529 !important;
+}
+
+    .navbar .navbar-brand {
+        color: #ffffff !important;
+        font-weight: 700;
+    }
+
+    .navbar .navbar-nav .nav-link {
+        color: #ffffff !important;
+        font-weight: 500;
+        opacity: 1 !important;
+        transition: color 0.3s ease;
+    }
+
+        /* Navbar Hover Effect */
+        .navbar .navbar-nav .nav-link:hover {
+            color: #38bdf8 !important;
+        }
+
+        /* Active Navigation Link */
+        .navbar .navbar-nav .nav-link.active {
+            color: #38bdf8 !important;
+            font-weight: 700;
+        }
+
+
