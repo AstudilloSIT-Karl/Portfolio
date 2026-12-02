@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<Portfolio.Models.Project>
+﻿@model IEnumerable<Portfolio.Models.Project>
 
 @{
     ViewData["Title"] = "My Portfolio";
@@ -80,65 +79,6 @@
             </div>
         </div>
 
-    </div>
-</section>
-
-<hr />
-
-<!-- Featured Activities Section -->
-<section class="container py-5">
-    <h2 class="text-center mb-4">My Activities</h2>
-
-    <div class="row g-4">
-        @if (Model != null && Model.Any())
-        {
-            @foreach (var project in Model)
-            {
-                <div class="col-md-4">
-                    <div class="card h-100 shadow-sm project-card">
-
-                        @if (project.Images != null && project.Images.Any())
-                        {
-                            <img src="@project.Images.First().ImageUrl"
-                                 class="card-img-top"
-                                 alt="@project.ProjectName"
-                                 style="height: 220px; object-fit: cover;" />
-                        }
-
-                        <div class="card-body">
-                            <h5 class="card-title">
-                                @project.ProjectName
-                            </h5>
-
-                            <p class="card-text">
-                                @project.Description
-                            </p>
-
-                            <a asp-controller="Project"
-                               asp-action="Details"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-outline-primary">
-                                View Details
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            }
-        }
-        else
-        {
-            <div class="col-12 text-center">
-                <p>No activities have been added yet.</p>
-            </div>
-        }
-    </div>
-
-    <div class="text-center mt-4">
-        <a asp-controller="Project"
-           asp-action="Index"
-           class="btn btn-primary">
-            View All Activities
-        </a>
     </div>
 </section>
 
