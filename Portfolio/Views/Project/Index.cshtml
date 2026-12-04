@@ -1,72 +1,232 @@
-﻿@model List<Portfolio.Models.Project>
+﻿@model IEnumerable<Portfolio.Models.Project>
 
 @{
-    ViewData["Title"] = "Projects";
+    ViewData["Title"] = "My Activities";
+
+    var activities = Model?.ToList() ?? new List<Portfolio.Models.Project>();
+
+    var periods = new[] { "Prelims", "Midterms", "Finals" };
 }
 
-<div class="container mt-4">
+<div class="container py-5 projects-page">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2>Project Management</h2>
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">My Activities</h1>
 
-        <a asp-action="Create" class="btn btn-primary">
-            + Add Project
+        <p class="projects-subtitle">
+            Explore the activities and projects I have completed
+            throughout my Information Technology journey.
+        </p>
+    </div>
+
+    <!-- Add Activity Button -->
+    <div class="d-flex justify-content-end mb-5">
+        <a asp-action="Create" class="btn btn-primary px-4">
+            + Add New Activity
         </a>
     </div>
 
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success">
-            @TempData["Success"]
-        </div>
-    }
+    <!-- LECTURE ACTIVITIES -->
+    <section class="mb-5">
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Project ID</th>
-                <th>Project Name</th>
-                <th>Course</th>
-                <th>Description</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <h2 class="fw-bold mb-4">Lecture Activities</h2>
 
-        <tbody>
-            @if (Model != null && Model.Any())
-            {
-                @foreach (var project in Model)
+        @foreach (var period in periods)
+        {
+            var periodActivities = activities
+                .Where(p => p.Category == "Lecture" && p.Period == period)
+                .ToList();
+
+            <div class="mb-5">
+
+                <h3 class="fw-semibold mb-3">@period</h3>
+
+                @if (periodActivities.Any())
                 {
-                    <tr>
-                        <td>@project.ProjectId</td>
-                        <td>@project.ProjectName</td>
-                        <td>@project.Course?.CourseName</td>
-                        <td>@project.Description</td>
-                        <td>
-                            <a asp-action="Details"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-info btn-sm">Details</a>
+                    <div class="row g-4">
 
-                            <a asp-action="Edit"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-warning btn-sm">Edit</a>
+                        @foreach (var project in periodActivities)
+                        {
+                            <div class="col-md-6 col-lg-4">
 
-                            <a asp-action="Delete"
-                               asp-route-id="@project.ProjectId"
-                               class="btn btn-danger btn-sm">Delete</a>
-                        </td>
-                    </tr>
+                                <div class="card project-card h-100">
+
+                                    @if (project.Images != null && project.Images.Any())
+                                    {
+                                        <img src="@project.Images.First().ImageUrl"
+                                             class="card-img-top"
+                                             alt="@project.ProjectName"
+                                             style="height: 230px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="project-no-image">
+                                            No Image Available
+                                        </div>
+                                    }
+
+                                    <div class="card-body d-flex flex-column">
+
+                                        <span class="badge bg-info text-dark align-self-start mb-2">
+                                            Lecture - @project.Period
+                                        </span>
+
+                                        <h5 class="card-title fw-bold">
+                                            @project.ProjectName
+                                        </h5>
+
+                                        <p class="project-course">
+                                            @(project.Course?.CourseName ?? "Not assigned")
+                                        </p>
+
+                                        <p class="project-description">
+                                            @(project.Description ?? "No description available.")
+                                        </p>
+
+                                        <div class="mt-auto d-flex flex-wrap gap-2">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@project.ProjectId"
+                                               class="btn btn-outline-info btn-sm">
+                                                Details
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@project.ProjectId"
+                                               class="btn btn-warning btn-sm">
+                                                Edit
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@project.ProjectId"
+                                               class="btn btn-danger btn-sm">
+                                                Delete
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
                 }
-            }
-            else
-            {
-                <tr>
-                    <td colspan="5" class="text-center">
-                        No projects found.
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                else
+                {
+                    <div class="projects-empty text-center py-4">
+                        <h5>No Lecture activities for @period yet.</h5>
+                        <p>Add an activity to showcase your work.</p>
+                    </div>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <hr class="my-5" />
+
+    <!-- LABORATORY ACTIVITIES -->
+    <section class="mb-4">
+
+        <h2 class="fw-bold mb-4">Laboratory Activities</h2>
+
+        @foreach (var period in periods)
+        {
+            var periodActivities = activities
+                .Where(p => p.Category == "Laboratory" && p.Period == period)
+                .ToList();
+
+            <div class="mb-5">
+
+                <h3 class="fw-semibold mb-3">@period</h3>
+
+                @if (periodActivities.Any())
+                {
+                    <div class="row g-4">
+
+                        @foreach (var project in periodActivities)
+                        {
+                            <div class="col-md-6 col-lg-4">
+
+                                <div class="card project-card h-100">
+
+                                    @if (project.Images != null && project.Images.Any())
+                                    {
+                                        <img src="@project.Images.First().ImageUrl"
+                                             class="card-img-top"
+                                             alt="@project.ProjectName"
+                                             style="height: 230px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="project-no-image">
+                                            No Image Available
+                                        </div>
+                                    }
+
+                                    <div class="card-body d-flex flex-column">
+
+                                        <span class="badge bg-success align-self-start mb-2">
+                                            Laboratory - @project.Period
+                                        </span>
+
+                                        <h5 class="card-title fw-bold">
+                                            @project.ProjectName
+                                        </h5>
+
+                                        <p class="project-course">
+                                            @(project.Course?.CourseName ?? "Not assigned")
+                                        </p>
+
+                                        <p class="project-description">
+                                            @(project.Description ?? "No description available.")
+                                        </p>
+
+                                        <div class="mt-auto d-flex flex-wrap gap-2">
+
+                                            <a asp-action="Details"
+                                               asp-route-id="@project.ProjectId"
+                                               class="btn btn-outline-info btn-sm">
+                                                Details
+                                            </a>
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@project.ProjectId"
+                                               class="btn btn-warning btn-sm">
+                                                Edit
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@project.ProjectId"
+                                               class="btn btn-danger btn-sm">
+                                                Delete
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+                else
+                {
+                    <div class="projects-empty text-center py-4">
+                        <h5>No Laboratory activities for @period yet.</h5>
+                        <p>Add an activity to showcase your practical work.</p>
+                    </div>
+                }
+
+            </div>
+        }
+
+    </section>
 
 </div>

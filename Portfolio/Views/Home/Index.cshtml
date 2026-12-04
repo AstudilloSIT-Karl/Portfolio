@@ -1,8 +1,108 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<Portfolio.Models.Project>
+
+@{
+    ViewData["Title"] = "My Portfolio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!-- Hero Section -->
+<section class="portfolio-hero text-center py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold">
+            Hello, I'm Karl George Astudillo
+        </h1>
+
+        <h3 class="text-primary mb-3">
+            University of Baguio IT Student
+        </h3>
+
+        <p class="lead mx-auto" style="max-width: 700px;">
+            Welcome to my Activity Portfolio! I am passionate about learning
+            technology, programming, and building useful applications.
+            Explore my activities and learn more about my work.
+        </p>
+
+        <a asp-controller="Project"
+           asp-action="Index"
+           class="btn btn-primary btn-lg mt-3">
+            View My Activities
+        </a>
+    </div>
+</section>
+
+<hr />
+
+<!-- About Section -->
+<section id="about" class="container py-5">
+    <h2 class="text-center mb-4">About Me</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <p>
+                I am an Information Technology student currently learning
+                database and web development. I enjoy learning new
+                technologies and applying my knowledge through
+                practical activities.
+            </p>
+        </div>
+    </div>
+</section>
+
+<hr />
+
+<!-- Skills Section -->
+<section class="container py-5">
+    <h2 class="text-center mb-4">My Skills</h2>
+
+    <div class="row text-center g-3">
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>HTML</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>CSS</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>C#</h5>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <div class="card p-3 shadow-sm skill-card">
+                <h5>ASP.NET Core</h5>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<hr />
+
+<!-- Contact Section -->
+<section id="contact" class="container py-5">
+    <div class="contact-section text-center p-5">
+        <h2 class="mb-3">Let's Connect!</h2>
+
+        <p class="mx-auto mb-4" style="max-width: 600px;">
+            Interested in working with me or learning more about my activities?
+            Feel free to send me an email. I would be happy to connect with you!
+        </p>
+
+        <a href="mailto:KarlGeorgeAstudillo@gmail.com"
+           class="btn btn-primary btn-lg contact-button">
+            Contact Me
+        </a>
+
+        <p class="mt-4 mb-0">
+            <a href="mailto:KarlGeorgeAstudillo@gmail.com">
+                KarlGeorgeAstudillo@gmail.com
+            </a>
+        </p>
+    </div>
+</section>

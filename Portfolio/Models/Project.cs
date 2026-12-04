@@ -10,9 +10,15 @@ namespace Portfolio.Models
         [Required]
         public long CourseId { get; set; }
 
-        [Required(ErrorMessage = "Project name is required.")]
+        [Required(ErrorMessage = "Activity name is required.")]
         [StringLength(150)]
         public string ProjectName { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please select an activity category.")]
+        public string Category { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Please select an academic period.")]
+        public string Period { get; set; } = "Prelims";
 
         public string? Description { get; set; }
 

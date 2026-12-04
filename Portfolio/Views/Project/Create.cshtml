@@ -1,62 +1,172 @@
 ﻿@model Portfolio.Models.Project
 
 @{
-    ViewData["Title"] = "Add Project";
+    ViewData["Title"] = "Add New Activity";
 }
 
-<div class="container mt-4">
-    <h2>Add New Project</h2>
+<div class="container py-5 project-form-page">
 
-    <form asp-action="Create" method="post">
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Add New Activity</h1>
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+        <p class="form-subtitle">
+            Share a new activity with your portfolio.
+        </p>
+    </div>
 
-        <div class="mb-3">
-            <label asp-for="ProjectName" class="form-label">
-                Project Name
-            </label>
-            <input asp-for="ProjectName" class="form-control" />
-            <span asp-validation-for="ProjectName"
-                  class="text-danger"></span>
+    <!-- Create Activity Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card project-form-card">
+                <div class="card-body p-4 p-md-5">
+
+                    <form asp-action="Create"
+                          method="post"
+                          enctype="multipart/form-data">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Activity Name -->
+                        <div class="mb-4">
+                            <label asp-for="ProjectName"
+                                   class="form-label fw-semibold">
+                                Activity Name
+                            </label>
+
+                            <input asp-for="ProjectName"
+                                   class="form-control"
+                                   placeholder="Enter your activity name" />
+
+                            <span asp-validation-for="ProjectName"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Activity Category -->
+                        <div class="mb-4">
+                            <label asp-for="Category"
+                                   class="form-label fw-semibold">
+                                Activity Category
+                            </label>
+
+                            <select asp-for="Category"
+                                    class="form-select">
+                                <option value="">-- Select Category --</option>
+                                <option value="Lecture">Lecture</option>
+                                <option value="Laboratory">Laboratory</option>
+                            </select>
+
+                            <span asp-validation-for="Category"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Academic Period -->
+                        <div class="mb-4">
+                            <label asp-for="Period"
+                                   class="form-label fw-semibold">
+                                Academic Period
+                            </label>
+
+                            <select asp-for="Period"
+                                    class="form-select">
+                                <option value="">-- Select Academic Period --</option>
+                                <option value="Prelims">Prelims</option>
+                                <option value="Midterms">Midterms</option>
+                                <option value="Finals">Finals</option>
+                            </select>
+
+                            <span asp-validation-for="Period"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Activity Image -->
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Activity Image
+                            </label>
+
+                            <input type="file"
+                                   name="image"
+                                   class="form-control"
+                                   accept=".jpg,.jpeg,.png,.webp" />
+
+                            <small class="form-help">
+                                Allowed formats: JPG, PNG, WebP.
+                            </small>
+                        </div>
+
+                        <!-- Course -->
+                        <div class="mb-4">
+                            <label asp-for="CourseId"
+                                   class="form-label fw-semibold">
+                                Course
+                            </label>
+
+                            <select asp-for="CourseId"
+                                    asp-items="ViewBag.Courses"
+                                    class="form-select">
+                                <option value="">-- Select Course --</option>
+                            </select>
+
+                            <span asp-validation-for="CourseId"
+                                  class="text-danger">
+                            </span>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label asp-for="Description"
+                                   class="form-label fw-semibold">
+                                Activity Description
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Describe your activity..."></textarea>
+                        </div>
+
+                        <!-- Video URL -->
+                        <div class="mb-4">
+                            <label asp-for="VideoUrl"
+                                   class="form-label fw-semibold">
+                                Video URL
+                            </label>
+
+                            <input asp-for="VideoUrl"
+                                   class="form-control"
+                                   placeholder="Enter your activity video link" />
+                        </div>
+
+                        <hr class="form-divider my-4" />
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+                                Save Activity
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-light px-4">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
         </div>
+    </div>
 
-        <div class="mb-3">
-            <label asp-for="CourseId" class="form-label">
-                Course
-            </label>
-            <select asp-for="CourseId"
-                    asp-items="ViewBag.Courses"
-                    class="form-select">
-                <option value="">-- Select Course --</option>
-            </select>
-            <span asp-validation-for="CourseId"
-                  class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">
-                Description
-            </label>
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="VideoUrl" class="form-label">
-                Video URL
-            </label>
-            <input asp-for="VideoUrl" class="form-control" />
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Save Project
-        </button>
-
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
-
-    </form>
 </div>

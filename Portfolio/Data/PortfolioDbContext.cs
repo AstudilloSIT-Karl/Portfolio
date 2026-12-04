@@ -1,5 +1,4 @@
 ﻿
-
 using Microsoft.EntityFrameworkCore;
 using Portfolio.Models;
 
@@ -64,6 +63,16 @@ namespace Portfolio.Data
                 entity.Property(p => p.ProjectName)
                     .HasColumnName("project_name")
                     .HasMaxLength(150)
+                    .IsRequired();
+
+                entity.Property(p => p.Category)
+                    .HasColumnName("category")
+                    .HasMaxLength(30)
+                    .IsRequired();
+
+                entity.Property(p => p.Period)
+                    .HasColumnName("period")
+                    .HasMaxLength(20)
                     .IsRequired();
 
                 entity.Property(p => p.Description)

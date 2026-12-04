@@ -1,64 +1,182 @@
 ﻿@model Portfolio.Models.Project
 
 @{
-    ViewData["Title"] = "Edit Project";
+    ViewData["Title"] = "Edit Activity";
 }
 
-<div class="container mt-4">
-    <h2>Edit Project</h2>
+<div class="container py-5 project-edit-page">
 
-    <form asp-action="Edit" method="post">
+    <!-- Page Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Edit Activity</h1>
 
-        <input type="hidden" asp-for="ProjectId" />
+        <p class="edit-subtitle">
+            Update your activity information and details.
+        </p>
+    </div>
 
-        <div asp-validation-summary="ModelOnly"
-             class="text-danger"></div>
+    <!-- Edit Activity Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
 
-        <div class="mb-3">
-            <label asp-for="ProjectName" class="form-label">
-                Project Name
-            </label>
-            <input asp-for="ProjectName" class="form-control" />
-            <span asp-validation-for="ProjectName"
-                  class="text-danger"></span>
+            <div class="card edit-project-card">
+                <div class="card-body p-4 p-md-5">
+
+                    <form asp-action="Edit" method="post">
+
+                        <input type="hidden" asp-for="ProjectId" />
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <!-- Activity Name -->
+                        <div class="mb-4">
+
+                            <label asp-for="ProjectName"
+                                   class="form-label edit-label">
+                                Activity Name
+                            </label>
+
+                            <input asp-for="ProjectName"
+                                   class="form-control edit-input"
+                                   placeholder="Enter your activity name" />
+
+                            <span asp-validation-for="ProjectName"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Activity Category -->
+                        <div class="mb-4">
+
+                            <label asp-for="Category"
+                                   class="form-label edit-label">
+                                Activity Category
+                            </label>
+
+                            <select asp-for="Category"
+                                    class="form-select edit-input">
+
+                                <option value="">-- Select Category --</option>
+                                <option value="Lecture">Lecture</option>
+                                <option value="Laboratory">Laboratory</option>
+
+                            </select>
+
+                            <span asp-validation-for="Category"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Academic Period -->
+                        <div class="mb-4">
+
+                            <label asp-for="Period"
+                                   class="form-label edit-label">
+                                Academic Period
+                            </label>
+
+                            <select asp-for="Period"
+                                    class="form-select edit-input">
+
+                                <option value="">-- Select Academic Period --</option>
+                                <option value="Prelims">Prelims</option>
+                                <option value="Midterms">Midterms</option>
+                                <option value="Finals">Finals</option>
+
+                            </select>
+
+                            <span asp-validation-for="Period"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Course -->
+                        <div class="mb-4">
+
+                            <label asp-for="CourseId"
+                                   class="form-label edit-label">
+                                Course
+                            </label>
+
+                            <select asp-for="CourseId"
+                                    asp-items="ViewBag.Courses"
+                                    class="form-select edit-input">
+
+                                <option value="">-- Select Course --</option>
+
+                            </select>
+
+                            <span asp-validation-for="CourseId"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+
+                            <label asp-for="Description"
+                                   class="form-label edit-label">
+                                Activity Description
+                            </label>
+
+                            <textarea asp-for="Description"
+                                      class="form-control edit-input"
+                                      rows="5"
+                                      placeholder="Describe your activity..."></textarea>
+
+                            <span asp-validation-for="Description"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <!-- Video URL -->
+                        <div class="mb-4">
+
+                            <label asp-for="VideoUrl"
+                                   class="form-label edit-label">
+                                Video URL
+                            </label>
+
+                            <input asp-for="VideoUrl"
+                                   class="form-control edit-input"
+                                   placeholder="Enter your activity video link" />
+
+                            <span asp-validation-for="VideoUrl"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <hr class="edit-divider my-4" />
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <button type="submit"
+                                    class="btn btn-primary px-4">
+                                Save Activity
+                            </button>
+
+                            <a asp-action="Index"
+                               class="btn btn-outline-light px-4">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
         </div>
+    </div>
 
-        <div class="mb-3">
-            <label asp-for="CourseId" class="form-label">
-                Course
-            </label>
-            <select asp-for="CourseId"
-                    asp-items="ViewBag.Courses"
-                    class="form-select">
-                <option value="">-- Select Course --</option>
-            </select>
-            <span asp-validation-for="CourseId"
-                  class="text-danger"></span>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="Description" class="form-label">
-                Description
-            </label>
-            <textarea asp-for="Description"
-                      class="form-control"
-                      rows="4"></textarea>
-        </div>
-
-        <div class="mb-3">
-            <label asp-for="VideoUrl" class="form-label">
-                Video URL
-            </label>
-            <input asp-for="VideoUrl" class="form-control" />
-        </div>
-
-        <button type="submit" class="btn btn-primary">
-            Save Changes
-        </button>
-
-        <a asp-action="Index" class="btn btn-secondary">
-            Cancel
-        </a>
-
-    </form>
 </div>

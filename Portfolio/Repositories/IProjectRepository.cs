@@ -14,5 +14,7 @@ namespace Portfolio.Repositories
         Task UpdateAsync(Project project);
 
         Task DeleteAsync(long id);
+
+        Task AddImageAsync(ProjectImage image);
     }
 }
